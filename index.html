@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof Pack - Job evidence packs for trades and service teams</title>
+<meta name="description" content="We built a local-first, trilingual job evidence pack builder for trades and service teams: a dated checklist, photo references stored as file names and notes only, dated notes, and a client sign-off line on every job, printed as one clean pack in the language of the job. No account, no subscription, the record stays in the browser.">
+<style>
+:root{--ink:#111111;--bg:#f4f4f4;--card:#ffffff;--line:#dcdcdc;--muted:#666666;--soft:#eeeeee;--dark:#000000}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--dark);color:#fff;padding:28px 20px}header .wrap,main{max-width:1060px;margin:0 auto}
+h1{margin:0 0 6px;font-size:30px;letter-spacing:-.02em}header p{margin:0;opacity:.85;max-width:720px;line-height:1.5}
+.langbar{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.langbar button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600;font:inherit}
+.langbar button.active{background:#fff;color:#000;border-color:#fff;outline:2px solid #fff;outline-offset:2px}
+main{padding:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:18px}.card h3{margin:16px 0 8px;font-size:15px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:#333}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:64px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.btn.primary{background:#000;color:#fff;border-color:#000}.btn.small{padding:6px 10px;font-size:13px}.btn.danger{color:#000;text-decoration:underline}.btn[disabled]{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--soft);border-radius:12px;padding:14px}.stat b{font-size:22px;display:block}.stat span{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--soft);color:#333;border:1px solid var(--line)}
+.badge.dark{background:#000;color:#fff;border-color:#000}.badge.mid{background:#666;color:#fff;border-color:#666}
+.small{font-size:13px;color:var(--muted);line-height:1.5}.heroimg{width:100%;border:1px solid var(--line);border-radius:14px;background:#fff}
+.jobrow{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.jobrow.sel{border-color:#000;border-width:2px}
+.jobrow .jt{font-weight:700;font-size:15px}
+.checkrow{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 0}
+.checkrow input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;flex:none}
+.checkrow .cl{flex:1}.checkrow .cd{color:var(--muted);font-size:13px;white-space:nowrap}
+.listrow{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:8px 0}
+.listrow .grow{flex:1}
+footer{max-width:1060px;margin:0 auto;padding:10px 20px 34px;color:var(--muted);font-size:13px;line-height:1.6}
+#print-area{display:none}
+@media print{header,main,footer{display:none!important}#print-area{display:block;padding:24px;font-size:14px;line-height:1.55}#print-area table{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 id="t-title">Proof Pack</h1>
+<p id="t-sub">We help trades and service teams close every job with a clean evidence pack: a dated checklist, photo references, dated notes, and a client sign-off line, gathered on one record and printed in the language of the job. Local-first: no account, and the record stays in the browser.</p>
+<div class="langbar" role="group" aria-label="Language">
+<button data-lang="en" class="active">English</button><button data-lang="fr">Français</button><button data-lang="es">Español</button>
+</div></div></header>
+<main>
+<img class="heroimg" src="assets/workflow.svg" alt="Workflow: record the job, checklist and photo references, signed pack out">
+
+<section class="card"><h2 id="t-jobs">Jobs</h2><div id="jobs-list"><p class="small">No jobs yet.</p></div></section>
+
+<section class="card"><h2 id="t-newjob">New job</h2>
+<div class="row"><div><label id="l-client">Client</label><input id="nj-client" placeholder="Client Example"></div>
+<div><label id="l-title">Job title</label><input id="nj-title" placeholder="Kitchen tap replacement"></div></div>
+<div class="row3"><div><label id="l-place">Address or place</label><input id="nj-place" placeholder="12 Example Street, unit 4"></div>
+<div><label id="l-date">Job date</label><input id="nj-date" type="date"></div>
+<div><label id="l-lang">Pack language</label><select id="nj-lang"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></div></div>
+<div class="row"><div><label id="l-status">Status</label><select id="nj-status"><option value="open">Open</option><option value="in-progress">In progress</option><option value="complete">Complete</option></select></div>
+<div></div></div>
+<div class="actions"><button class="btn primary" id="btn-add-job">Add job</button></div>
+</section>
+
+<section class="card"><h2 id="t-detail">Job record</h2>
+<p class="small" id="detail-empty">Pick a job from the list to build its pack.</p>
+<div id="detail-wrap" style="display:none">
+<h3 id="d-heading" style="margin-top:0"></h3>
+<p class="small" id="d-meta"></p>
+<div class="stats">
+<div class="stat"><b id="d-check">0/0</b><span id="t-statcheck">Checklist done</span></div>
+<div class="stat"><b id="d-photos">0</b><span id="t-statphotos">Photos on record</span></div>
+<div class="stat"><b id="d-notes">0</b><span id="t-statnotes">Notes</span></div>
+<div class="stat"><b id="d-sign">-</b><span id="t-statsign">Sign-off</span></div></div>
+<div class="actions"><button class="btn primary" id="btn-print">Print pack</button></div>
+
+<h3 id="t-checklist">Checklist</h3>
+<div id="check-list"></div>
+<div class="row"><div><label id="l-itemlabel">Checklist item</label><input id="ci-label" placeholder="Water shut off and drained"></div>
+<div style="align-self:end"><button class="btn" id="btn-add-item">Add item</button></div></div>
+
+<h3 id="t-photos">Photo references</h3>
+<p class="small" id="t-photonote">References only: the app stores the file name and the note. The photo itself never leaves the device and is never uploaded anywhere.</p>
+<div id="photo-list"></div>
+<div class="row"><div><label id="l-phname">Photo file name</label><input id="ph-name" placeholder="IMG_2041.jpg"></div>
+<div><label id="l-phnote">Note on this photo</label><input id="ph-note" placeholder="New valve fitted, before the cover went back"></div></div>
+<div class="actions"><button class="btn" id="btn-add-photo">Add photo reference</button></div>
+
+<h3 id="t-notes">Notes</h3>
+<div id="note-list"></div>
+<div class="row"><div><label id="l-ndate">Date</label><input id="nt-date" type="date"></div>
+<div><label id="l-ntext">Note</label><input id="nt-text" placeholder="What happened on the job, in plain words"></div></div>
+<div class="actions"><button class="btn" id="btn-add-note">Add note</button></div>
+
+<h3 id="t-signoff">Client sign-off</h3>
+<div id="sign-area"></div>
+</div>
+</section>
+
+<div class="grid">
+<section class="card"><h2 id="t-biz">Your business</h2>
+<label id="l-bname">Business name</label><input id="biz-name" placeholder="Studio Example">
+<label id="l-bcontact">Contact (email or phone)</label><input id="biz-contact" placeholder="hello@example.com">
+</section>
+<section class="card"><h2 id="t-backup">Backup and export</h2>
+<p class="small" id="t-backupnote">The backup holds everything: the business profile and every job with its checklist, photo references, notes, and sign-off. Save it regularly, and import it on another device whenever needed.</p>
+<div class="actions"><button class="btn small" id="btn-export">Export backup (JSON)</button><label class="btn small" style="cursor:pointer"><span id="t-import">Import backup</span><input type="file" id="file-import" accept=".json" hidden></label></div>
+</section>
+</div>
+
+<section class="card"><h2 id="t-about">About this tool</h2>
+<p class="small" id="t-abouttext">We built Proof Pack as the free front door to Prove It on Paper, our managed system for job evidence. The record here stays in the browser at no cost, and the pack a client signs is built from that record alone. When the volume of jobs outgrows the time for building packs by hand, the managed system runs the same rhythm for the business: records opened as jobs are booked, checklists and photo references gathered while the work happens, and a signed pack filed for every job, ready whenever a client, an insurer, or a dispute asks what was done and when. The tool stays free either way.</p>
+</section>
+</main>
+<footer><p id="t-foot">We built this tool so every finished job leaves with its proof attached: what was checked, what was photographed, what was noted, and who signed, on one clean page.</p></footer>
+<div id="print-area"></div>
+<script>
+const STR={
+en:{title:'Proof Pack',sub:'We help trades and service teams close every job with a clean evidence pack: a dated checklist, photo references, dated notes, and a client sign-off line, gathered on one record and printed in the language of the job. Local-first: no account, and the record stays in the browser.',jobs:'Jobs',newJob:'New job',client:'Client',jobTitle:'Job title',jobDate:'Job date',place:'Address or place',docLang:'Pack language',status:'Status',stOpen:'Open',stProgress:'In progress',stComplete:'Complete',addJob:'Add job',detail:'Job record',noJobs:'No jobs yet.',pickJob:'Pick a job from the list to build its pack.',checklist:'Checklist',itemLabel:'Checklist item',addItem:'Add item',photos:'Photo references',photoName:'Photo file name',photoNote:'Note on this photo',addPhoto:'Add photo reference',photoPrivacy:'References only: the app stores the file name and the note. The photo itself never leaves the device and is never uploaded anywhere.',notes:'Notes',noteDate:'Date',noteText:'Note',addNote:'Add note',signoff:'Client sign-off',signName:'Client name',signDate:'Sign-off date',signBtn:'Record sign-off',signed:'Signed',notSigned:'Not signed',printPack:'Print pack',del:'Delete',select:'Open',biz:'Your business',bizName:'Business name',bizContact:'Contact (email or phone)',backup:'Backup and export',backupNote:'The backup holds everything: the business profile and every job with its checklist, photo references, notes, and sign-off. Save it regularly, and import it on another device whenever needed.',exportBtn:'Export backup (JSON)',importBtn:'Import backup',about:'About this tool',aboutText:'We built Proof Pack as the free front door to Prove It on Paper, our managed system for job evidence. The record here stays in the browser at no cost, and the pack a client signs is built from that record alone. When the volume of jobs outgrows the time for building packs by hand, the managed system runs the same rhythm for the business: records opened as jobs are booked, checklists and photo references gathered while the work happens, and a signed pack filed for every job, ready whenever a client, an insurer, or a dispute asks what was done and when. The tool stays free either way.',foot:'We built this tool so every finished job leaves with its proof attached: what was checked, what was photographed, what was noted, and who signed, on one clean page.',statCheck:'Checklist done',statPhotos:'Photos on record',statNotes:'Notes',statSign:'Sign-off',packTitle:'Job evidence pack',business:'Business',contact:'Contact',job:'Job',date:'Date',none:'None',checklistEmpty:'No checklist items yet.',photosEmpty:'No photo references yet.',notesEmpty:'No notes yet.',doneWord:'Done'},
+fr:{title:'Dossier de preuves',sub:'Nous aidons les métiers et les équipes de services à clore chaque travail avec un dossier de preuves propre : une liste de contrôle datée, des références de photos, des notes datées et une ligne de validation du client, réunis sur un seul dossier et imprimés dans la langue du travail. Local d’abord : aucun compte, et le dossier reste dans le navigateur.',jobs:'Travaux',newJob:'Nouveau travail',client:'Client',jobTitle:'Titre du travail',jobDate:'Date du travail',place:'Adresse ou lieu',docLang:'Langue du dossier',status:'Statut',stOpen:'Ouvert',stProgress:'En cours',stComplete:'Terminé',addJob:'Ajouter le travail',detail:'Dossier du travail',noJobs:'Aucun travail pour le moment.',pickJob:'Choisissez un travail dans la liste pour construire son dossier.',checklist:'Liste de contrôle',itemLabel:'Élément de la liste',addItem:'Ajouter l’élément',photos:'Références de photos',photoName:'Nom du fichier photo',photoNote:'Note sur cette photo',addPhoto:'Ajouter la référence',photoPrivacy:'Références seulement : l’application conserve le nom du fichier et la note. La photo elle-même ne quitte jamais l’appareil et n’est envoyée nulle part.',notes:'Notes',noteDate:'Date',noteText:'Note',addNote:'Ajouter la note',signoff:'Validation du client',signName:'Nom du client',signDate:'Date de validation',signBtn:'Enregistrer la validation',signed:'Signé',notSigned:'Non signé',printPack:'Imprimer le dossier',del:'Supprimer',select:'Ouvrir',biz:'Votre entreprise',bizName:'Nom de l’entreprise',bizContact:'Contact (courriel ou téléphone)',backup:'Sauvegarde et export',backupNote:'La sauvegarde contient tout : le profil de l’entreprise et chaque travail avec sa liste de contrôle, ses références de photos, ses notes et sa validation. Enregistrez-la régulièrement, et importez-la sur un autre appareil au besoin.',exportBtn:'Exporter la sauvegarde (JSON)',importBtn:'Importer la sauvegarde',about:'À propos de cet outil',aboutText:'Nous avons conçu Dossier de preuves comme la porte d’entrée gratuite de Prove It on Paper, notre système géré pour les preuves de travaux. Le dossier ici reste dans le navigateur, sans frais, et le document que le client signe se construit à partir de ce seul dossier. Lorsque le volume des travaux dépasse le temps disponible pour construire les dossiers à la main, le système géré reprend le même rythme pour l’entreprise : dossiers ouverts dès la réservation des travaux, listes de contrôle et références de photos rassemblées pendant le travail, et un dossier signé classé pour chaque travail, prêt chaque fois qu’un client, un assureur ou un litige demande ce qui a été fait et quand. L’outil reste gratuit dans tous les cas.',foot:'Nous avons construit cet outil pour que chaque travail terminé parte avec sa preuve jointe : ce qui a été contrôlé, ce qui a été photographié, ce qui a été noté, et qui a signé, sur une seule page propre.',statCheck:'Liste terminée',statPhotos:'Photos au dossier',statNotes:'Notes',statSign:'Validation',packTitle:'Dossier de preuves du travail',business:'Entreprise',contact:'Contact',job:'Travail',date:'Date',none:'Aucun',checklistEmpty:'Aucun élément pour le moment.',photosEmpty:'Aucune référence de photo pour le moment.',notesEmpty:'Aucune note pour le moment.',doneWord:'Fait'},
+es:{title:'Paquete de pruebas',sub:'Ayudamos a los oficios y a los equipos de servicios a cerrar cada trabajo con un paquete de pruebas limpio: una lista de control con fechas, referencias de fotos, notas con fecha y una línea de conformidad del cliente, reunidos en un solo registro e impresos en el idioma del trabajo. Local ante todo: sin cuenta, y el registro queda en el navegador.',jobs:'Trabajos',newJob:'Nuevo trabajo',client:'Cliente',jobTitle:'Título del trabajo',jobDate:'Fecha del trabajo',place:'Dirección o lugar',docLang:'Idioma del paquete',status:'Estado',stOpen:'Abierto',stProgress:'En curso',stComplete:'Completado',addJob:'Añadir trabajo',detail:'Registro del trabajo',noJobs:'Aún no hay trabajos.',pickJob:'Elija un trabajo de la lista para construir su paquete.',checklist:'Lista de control',itemLabel:'Elemento de la lista',addItem:'Añadir elemento',photos:'Referencias de fotos',photoName:'Nombre del archivo de foto',photoNote:'Nota sobre esta foto',addPhoto:'Añadir la referencia',photoPrivacy:'Solo referencias: la aplicación guarda el nombre del archivo y la nota. La foto en sí nunca sale del dispositivo ni se sube a ningún sitio.',notes:'Notas',noteDate:'Fecha',noteText:'Nota',addNote:'Añadir nota',signoff:'Conformidad del cliente',signName:'Nombre del cliente',signDate:'Fecha de conformidad',signBtn:'Registrar la conformidad',signed:'Firmado',notSigned:'Sin firmar',printPack:'Imprimir el paquete',del:'Eliminar',select:'Abrir',biz:'Su negocio',bizName:'Nombre del negocio',bizContact:'Contacto (correo o teléfono)',backup:'Copia de seguridad y exportación',backupNote:'La copia lo guarda todo: el perfil del negocio y cada trabajo con su lista de control, sus referencias de fotos, sus notas y su conformidad. Guárdela con regularidad e impórtela en otro dispositivo cuando lo necesite.',exportBtn:'Exportar copia (JSON)',importBtn:'Importar copia',about:'Acerca de esta herramienta',aboutText:'Creamos Paquete de pruebas como la puerta de entrada gratuita de Prove It on Paper, nuestro sistema gestionado para las pruebas de trabajos. El registro aquí queda en el navegador, sin costo, y el paquete que firma el cliente se construye solo desde ese registro. Cuando el volumen de trabajos supera el tiempo disponible para construir paquetes a mano, el sistema gestionado toma el mismo ritmo para el negocio: registros abiertos cuando se reservan los trabajos, listas de control y referencias de fotos reunidas mientras se hace el trabajo, y un paquete firmado archivado por cada trabajo, listo cuando un cliente, una aseguradora o una disputa pregunta qué se hizo y cuándo. La herramienta sigue siendo gratuita en cualquier caso.',foot:'Creamos esta herramienta para que cada trabajo terminado se vaya con su prueba adjunta: lo que se comprobó, lo que se fotografió, lo que se anotó y quién firmó, en una sola página limpia.',statCheck:'Lista completada',statPhotos:'Fotos en el registro',statNotes:'Notas',statSign:'Conformidad',packTitle:'Paquete de pruebas del trabajo',business:'Negocio',contact:'Contacto',job:'Trabajo',date:'Fecha',none:'Ninguno',checklistEmpty:'Aún no hay elementos.',photosEmpty:'Aún no hay referencias de fotos.',notesEmpty:'Aún no hay notas.',doneWord:'Hecho'}};
+let _ppSeq=0;
+function uid(){_ppSeq++;return 'p'+Date.now().toString(36)+_ppSeq.toString(36)+Math.random().toString(36).slice(2,7)}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function defState(){return{biz:{name:'',contact:''},jobs:[]}}
+function findJob(state,jobId){if(!state||!Array.isArray(state.jobs))return null;for(let k=0;k<state.jobs.length;k++){if(state.jobs[k]&&state.jobs[k].id===jobId)return state.jobs[k]}return null}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function statusLabel(lg,st){const t=STR[lg]||STR.en;if(st==='open')return t.stOpen;if(st==='in-progress')return t.stProgress;if(st==='complete')return t.stComplete;return st||''}
+function addJob(state,fields){if(!state||typeof state!=='object')state=defState();if(!Array.isArray(state.jobs))state.jobs=[];const f=fields||{};const job={id:f.id||uid(),client:f.client||'',title:f.title||'',date:f.date||'',place:f.place||'',lang:f.lang||'en',status:f.status||'open',checklist:Array.isArray(f.checklist)?f.checklist:[],photos:Array.isArray(f.photos)?f.photos:[],notes:Array.isArray(f.notes)?f.notes:[],signoff:f.signoff||null};state.jobs.push(job);return job}
+function addChecklistItem(state,jobId,label,date){const job=findJob(state,jobId);if(!job)return null;if(!Array.isArray(job.checklist))job.checklist=[];const item={id:uid(),label:label||'',done:false,date:date||''};job.checklist.push(item);return item}
+function toggleItem(state,jobId,itemId,date){const job=findJob(state,jobId);if(!job||!Array.isArray(job.checklist))return null;let item=null;for(let k=0;k<job.checklist.length;k++){if(job.checklist[k]&&job.checklist[k].id===itemId)item=job.checklist[k]}if(!item)return null;item.done=!item.done;item.date=item.done?(date||''):'';return item}
+function addPhotoRef(state,jobId,name,note){const job=findJob(state,jobId);if(!job)return null;if(!Array.isArray(job.photos))job.photos=[];const p={name:name||'',note:note||''};job.photos.push(p);return p}
+function addNote(state,jobId,date,text){const job=findJob(state,jobId);if(!job)return null;if(!Array.isArray(job.notes))job.notes=[];const n={date:date||'',text:text||''};job.notes.push(n);return n}
+function signOff(state,jobId,name,date){const job=findJob(state,jobId);if(!job)return null;job.signoff={name:name||'',date:date||''};return job.signoff}
+function packCompleteness(job){if(!job)return{done:0,total:0,percent:0,photos:0,notes:0,signed:false};const cl=Array.isArray(job.checklist)?job.checklist:[];let done=0;cl.forEach(function(i){if(i&&i.done)done++});const total=cl.length;const percent=total?Math.round(done/total*100):0;return{done:done,total:total,percent:percent,photos:Array.isArray(job.photos)?job.photos.length:0,notes:Array.isArray(job.notes)?job.notes.length:0,signed:!!job.signoff}}
+function packText(job,biz,lang){if(!job)return'';const lg=STR[lang]?lang:(STR[job.lang]?job.lang:'en');const t=STR[lg];const b=biz||{};const c=packCompleteness(job);const lines=[];lines.push(t.packTitle);if(b.name)lines.push(t.business+': '+b.name);if(b.contact)lines.push(t.contact+': '+b.contact);lines.push(t.client+': '+(job.client||''));lines.push(t.job+': '+(job.title||''));lines.push(t.date+': '+(job.date||''));if(job.place)lines.push(t.place+': '+job.place);lines.push(t.status+': '+(job.status||''));lines.push('');lines.push(t.checklist+' ('+c.done+'/'+c.total+')');(Array.isArray(job.checklist)?job.checklist:[]).forEach(function(it){lines.push((it.done?'[x] ':'[ ] ')+(it.label||'')+(it.date?' - '+it.date:''))});lines.push('');lines.push(t.photos+' ('+c.photos+')');(Array.isArray(job.photos)?job.photos:[]).forEach(function(p){lines.push('- '+(p.name||'')+(p.note?' - '+p.note:''))});lines.push('');lines.push(t.notes+' ('+c.notes+')');(Array.isArray(job.notes)?job.notes:[]).forEach(function(n){lines.push('- '+(n.date||'')+(n.date&&n.text?' - ':'')+(n.text||''))});lines.push('');if(job.signoff){lines.push(t.signoff+': '+(job.signoff.name||'')+(job.signoff.date?' - '+job.signoff.date:''))}else{lines.push(t.signoff+': '+t.notSigned)}return lines.join('\n')}
+if(typeof window!=='undefined'&&typeof document!=='undefined'){
+const $=function(id){return document.getElementById(id)};
+let lang='en';
+let selId=null;
+function loadState(){try{const raw=localStorage.getItem('pp-state');if(raw){const j=JSON.parse(raw);if(j&&Array.isArray(j.jobs)){if(!j.biz)j.biz={name:'',contact:''};return j}}}catch(e){}return defState()}
+let S=loadState();
+function save(){try{localStorage.setItem('pp-state',JSON.stringify(S))}catch(e){}}
+const u=function(){return STR[lang]||STR.en};
+function selJob(){return findJob(S,selId)}
+function renderJobs(){const w=$('jobs-list');if(!S.jobs.length){w.innerHTML='<p class="small">'+esc(u().noJobs)+'</p>';return}
+w.innerHTML=S.jobs.map(function(j){const c=packCompleteness(j);const sum=esc(u().checklist)+' '+c.done+'/'+c.total+' ('+c.percent+'%) · '+esc(u().photos)+' '+c.photos+' · '+esc(u().notes)+' '+c.notes+' · '+(c.signed?esc(u().signed):esc(u().notSigned));
+return '<div class="jobrow'+(j.id===selId?' sel':'')+'"><div class="jt">'+esc(j.title||'')+'</div><div class="small">'+esc(j.client||'')+(j.date?' · '+esc(j.date):'')+(j.place?' · '+esc(j.place):'')+' · '+esc(statusLabel(lang,j.status))+'</div><div class="small">'+sum+'</div><div class="actions"><button class="btn small" data-act="open" data-id="'+esc(j.id)+'">'+esc(u().select)+'</button> <button class="btn small" data-act="print" data-id="'+esc(j.id)+'">'+esc(u().printPack)+'</button> <button class="btn small danger" data-act="del" data-id="'+esc(j.id)+'">'+esc(u().del)+'</button></div></div>'}).join('');
+w.querySelectorAll('button').forEach(function(b){b.onclick=function(){const j=findJob(S,b.dataset.id);if(b.dataset.act==='open'){selId=b.dataset.id;renderAll()}else if(b.dataset.act==='del'){S.jobs=S.jobs.filter(function(x){return x.id!==b.dataset.id});if(selId===b.dataset.id)selId=S.jobs.length?S.jobs[0].id:null;save();renderAll()}else if(b.dataset.act==='print'&&j){printPack(j)}}})}
+function renderDetail(){const j=selJob();const empty=$('detail-empty');const wrap=$('detail-wrap');if(!j){empty.style.display='';empty.textContent=u().pickJob;wrap.style.display='none';return}
+empty.style.display='none';wrap.style.display='';
+const c=packCompleteness(j);
+$('d-heading').textContent=(j.title||'')+(j.client?' · '+j.client:'');
+$('d-meta').textContent=[j.date||'',j.place||'',statusLabel(lang,j.status)].filter(function(x){return x}).join(' · ');
+$('d-check').textContent=c.done+'/'+c.total+' ('+c.percent+'%)';
+$('d-photos').textContent=c.photos;$('d-notes').textContent=c.notes;
+$('d-sign').textContent=c.signed?u().signed:u().notSigned;
+const cl=$('check-list');
+if(!j.checklist.length){cl.innerHTML='<p class="small">'+esc(u().checklistEmpty)+'</p>'}
+else{cl.innerHTML='';j.checklist.forEach(function(it){const row=document.createElement('div');row.className='checkrow';
+const box=document.createElement('input');box.type='checkbox';box.checked=!!it.done;box.onchange=function(){toggleItem(S,j.id,it.id,todayStr());save();renderAll()};
+const lab=document.createElement('div');lab.className='cl';lab.textContent=it.label||'';
+const dt=document.createElement('div');dt.className='cd';dt.textContent=it.done?(it.date||u().doneWord):'';
+const del=document.createElement('button');del.className='btn small danger';del.textContent=u().del;del.onclick=function(){j.checklist=j.checklist.filter(function(x){return x.id!==it.id});save();renderAll()};
+row.appendChild(box);row.appendChild(lab);row.appendChild(dt);row.appendChild(del);cl.appendChild(row)})}
+const pl=$('photo-list');
+if(!j.photos.length){pl.innerHTML='<p class="small">'+esc(u().photosEmpty)+'</p>'}
+else{pl.innerHTML='';j.photos.forEach(function(p,idx){const row=document.createElement('div');row.className='listrow';const g=document.createElement('div');g.className='grow';g.innerHTML='<strong>'+esc(p.name||'')+'</strong>'+(p.note?'<div class="small">'+esc(p.note)+'</div>':'');const del=document.createElement('button');del.className='btn small danger';del.textContent=u().del;del.onclick=function(){j.photos.splice(idx,1);save();renderAll()};row.appendChild(g);row.appendChild(del);pl.appendChild(row)})}
+const nl=$('note-list');
+if(!j.notes.length){nl.innerHTML='<p class="small">'+esc(u().notesEmpty)+'</p>'}
+else{nl.innerHTML='';j.notes.forEach(function(n,idx){const row=document.createElement('div');row.className='listrow';const g=document.createElement('div');g.className='grow';g.innerHTML=(n.date?'<strong>'+esc(n.date)+'</strong> · ':'')+esc(n.text||'');const del=document.createElement('button');del.className='btn small danger';del.textContent=u().del;del.onclick=function(){j.notes.splice(idx,1);save();renderAll()};row.appendChild(g);row.appendChild(del);nl.appendChild(row)})}
+const sa=$('sign-area');
+if(j.signoff){sa.innerHTML='<p><span class="badge dark">'+esc(u().signed)+'</span> '+esc(j.signoff.name||'')+(j.signoff.date?' · '+esc(j.signoff.date):'')+'</p>'}
+else{sa.innerHTML='<div class="row"><div><label>'+esc(u().signName)+'</label><input id="so-name" placeholder="'+esc(j.client||'')+'"></div><div><label>'+esc(u().signDate)+'</label><input id="so-date" type="date" value="'+todayStr()+'"></div></div><div class="actions"><button class="btn primary" id="btn-sign">'+esc(u().signBtn)+'</button></div>';
+$('btn-sign').onclick=function(){const nm=$('so-name').value.trim()||j.client||'';signOff(S,j.id,nm,$('so-date').value||todayStr());save();renderAll()}}}
+function renderBiz(){$('biz-name').value=S.biz.name||'';$('biz-contact').value=S.biz.contact||''}
+function printPack(job){const lg=STR[job.lang]?job.lang:'en';const t=STR[lg];const b=S.biz||{};const c=packCompleteness(job);
+const cl=(Array.isArray(job.checklist)?job.checklist:[]).map(function(it){return '<tr><td>'+(it.done?'[x]':'[ ]')+'</td><td>'+esc(it.label||'')+'</td><td>'+esc(it.date||'')+'</td></tr>'}).join('');
+const ph=(Array.isArray(job.photos)?job.photos:[]).map(function(p){return '<tr><td>'+esc(p.name||'')+'</td><td>'+esc(p.note||'')+'</td></tr>'}).join('');
+const nt=(Array.isArray(job.notes)?job.notes:[]).map(function(n){return '<tr><td>'+esc(n.date||'')+'</td><td>'+esc(n.text||'')+'</td></tr>'}).join('');
+const sign=job.signoff?'<p><strong>'+esc(t.signoff)+':</strong> '+esc(job.signoff.name||'')+(job.signoff.date?' · '+esc(job.signoff.date):'')+'</p>':'<p><strong>'+esc(t.signoff)+':</strong> '+esc(t.notSigned)+'</p>';
+$('print-area').innerHTML='<h1 style="font-size:24px;margin:0 0 4px">'+esc(t.packTitle)+'</h1>'
++'<p>'+(b.name?esc(t.business)+': '+esc(b.name):'')+(b.contact?' · '+esc(b.contact):'')+'<br>'+esc(t.client)+': '+esc(job.client||'')+'<br>'+esc(t.job)+': '+esc(job.title||'')+'<br>'+esc(t.date)+': '+esc(job.date||'')+(job.place?'<br>'+esc(t.place)+': '+esc(job.place):'')+'<br>'+esc(t.status)+': '+esc(statusLabel(lg,job.status))+'</p>'
++'<h3>'+esc(t.checklist)+' ('+c.done+'/'+c.total+')</h3><table><tr><th></th><th>'+esc(t.itemLabel)+'</th><th>'+esc(t.date)+'</th></tr>'+cl+'</table>'
++'<h3>'+esc(t.photos)+' ('+c.photos+')</h3><table><tr><th>'+esc(t.photoName)+'</th><th>'+esc(t.noteText)+'</th></tr>'+ph+'</table>'
++'<h3>'+esc(t.notes)+' ('+c.notes+')</h3><table><tr><th>'+esc(t.date)+'</th><th>'+esc(t.noteText)+'</th></tr>'+nt+'</table>'
++sign;
+window.print()}
+function download(name,text,type){const blob=new Blob([text],{type:type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
+function exportJson(){download('proof-pack-backup.json',JSON.stringify(S,null,2),'application/json')}
+function importJson(file){file.text().then(function(txt){try{const j=JSON.parse(txt);if(j&&Array.isArray(j.jobs)){S=j;if(!S.biz)S.biz={name:'',contact:''};selId=S.jobs.length?S.jobs[0].id:null;save();renderAll()}}catch(e){}})}
+function applyLang(){const x=u();document.documentElement.lang=lang;
+const map={'t-title':'title','t-sub':'sub','t-jobs':'jobs','t-newjob':'newJob','l-client':'client','l-title':'jobTitle','l-date':'jobDate','l-place':'place','l-lang':'docLang','l-status':'status','btn-add-job':'addJob','t-detail':'detail','t-statcheck':'statCheck','t-statphotos':'statPhotos','t-statnotes':'statNotes','t-statsign':'statSign','t-checklist':'checklist','l-itemlabel':'itemLabel','btn-add-item':'addItem','t-photos':'photos','t-photonote':'photoPrivacy','l-phname':'photoName','l-phnote':'photoNote','btn-add-photo':'addPhoto','t-notes':'notes','l-ndate':'noteDate','l-ntext':'noteText','btn-add-note':'addNote','t-signoff':'signoff','btn-print':'printPack','t-biz':'biz','l-bname':'bizName','l-bcontact':'bizContact','t-backup':'backup','t-backupnote':'backupNote','btn-export':'exportBtn','t-import':'importBtn','t-about':'about','t-abouttext':'aboutText','t-foot':'foot'};
+Object.keys(map).forEach(function(id){const el=$(id);if(el)el.textContent=x[map[id]]});
+const st=$('nj-status');if(st&&st.options.length>=3){st.options[0].textContent=x.stOpen;st.options[1].textContent=x.stProgress;st.options[2].textContent=x.stComplete}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.classList.toggle('active',b.dataset.lang===lang)})}
+function renderAll(){renderBiz();renderJobs();renderDetail()}
+$('btn-add-job').onclick=function(){const client=$('nj-client').value.trim();const title=$('nj-title').value.trim();if(!client&&!title)return;const job=addJob(S,{client:client,title:title,date:$('nj-date').value||todayStr(),place:$('nj-place').value.trim(),lang:$('nj-lang').value,status:$('nj-status').value});selId=job.id;$('nj-client').value='';$('nj-title').value='';$('nj-place').value='';save();renderAll()};
+$('btn-add-item').onclick=function(){const j=selJob();if(!j)return;const label=$('ci-label').value.trim();if(!label)return;addChecklistItem(S,j.id,label,'');$('ci-label').value='';save();renderAll()};
+$('btn-add-photo').onclick=function(){const j=selJob();if(!j)return;const name=$('ph-name').value.trim();if(!name)return;addPhotoRef(S,j.id,name,$('ph-note').value.trim());$('ph-name').value='';$('ph-note').value='';save();renderAll()};
+$('btn-add-note').onclick=function(){const j=selJob();if(!j)return;const text=$('nt-text').value.trim();if(!text)return;addNote(S,j.id,$('nt-date').value||todayStr(),text);$('nt-text').value='';save();renderAll()};
+$('btn-print').onclick=function(){const j=selJob();if(j)printPack(j)};
+['biz-name','biz-contact'].forEach(function(id){$(id).addEventListener('input',function(){S.biz={name:$('biz-name').value,contact:$('biz-contact').value};save()})});
+$('btn-export').onclick=exportJson;
+$('file-import').onchange=function(e){if(e.target.files&&e.target.files[0])importJson(e.target.files[0])};
+document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){lang=b.dataset.lang;applyLang();renderAll()}});
+(function(){const t=todayStr();$('nj-date').value=t;$('nt-date').value=t;if(S.jobs.length)selId=S.jobs[0].id;applyLang();renderAll()})();
+}
+</script>
+</body></html>
