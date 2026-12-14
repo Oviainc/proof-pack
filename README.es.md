@@ -14,6 +14,7 @@ Construimos esta herramienta para el vacío que todo oficio y todo equipo de ser
 
 Con esta herramienta, podemos:
 
+- Abrir con una **empresa ficticia de demostración**, Verano Studio, cuyos trabajos de demostración en inglés, francés y español llevan un aviso claramente indicado, para que las listas de control, las referencias de fotos, las notas y la conformidad ya tengan con qué trabajar; un clic borra la demostración para siempre y empieza de vacío
 - Abrir un **registro de trabajo** para cada trabajo: nombre del cliente, título del trabajo, fecha del trabajo, una línea de dirección o lugar, un estado, y el idioma en el que se imprimirá el paquete
 - Trabajar una **lista de control con fechas** en cada trabajo: cada elemento lleva un texto y una marca de hecho o no, marcar un elemento inscribe la fecha en que se comprobó, y desmarcarlo borra esa fecha, de modo que la lista muestra cuándo se terminó realmente cada paso, y no cuándo se escribió la lista
 - Guardar **referencias de fotos** en el trabajo: un nombre de archivo y una nota breve por foto, de modo que el paquete apunte a la imagen exacta que prueba el paso
@@ -28,9 +29,9 @@ Con esta herramienta, podemos:
 
 Oficios, instaladores, equipos de reparación y mantenimiento, equipos de limpieza, paisajistas y pequeños equipos de servicios que necesitan mostrar lo que se hizo en un trabajo y lograr que el cliente lo firme, en especial los equipos que trabajan con clientes en más de un idioma y están cansados de tener las pruebas repartidas entre carretes de fotos, hilos de mensajes y memoria.
 
-## Trilingüe, como debe ser
+## Idiomas, como debe ser
 
-La interfaz cambia entre **español, English y Français**. Cada trabajo lleva también su propio idioma de paquete: un cliente que recibe documentos en francés recibe un paquete en francés, aunque el equipo trabaje en inglés a diario. La interfaz y el texto del paquete están escritos en cada idioma, no pasados por una traducción automática palabra por palabra.
+La interfaz lleva el conjunto completo de idiomas de OVIA: un **selector de 76 idiomas**, el inglés como fuente, los textos de interfaz en francés y español redactados a mano, y los otros 73 idiomas pasando por el mismo flujo de traducción que el sitio de OVIA. Cada trabajo lleva también **su propio idioma de paquete**: un cliente que recibe documentos en francés recibe un paquete en francés, aunque el equipo trabaje en inglés a diario. La interfaz y el texto del paquete, en cada uno de esos tres idiomas, están escritos en ese idioma, y no pasados por una traducción automática palabra por palabra.
 
 ## Cómo crece la ventaja
 

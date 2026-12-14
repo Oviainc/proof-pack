@@ -14,6 +14,7 @@ We built this tool for the gap every trade and service team knows well: the work
 
 With this tool, we:
 
+- Open on a **fictional demo business**, Verano Studio, whose demo jobs in English, French and Spanish sit under a plainly labelled banner, so the checklists, photo references, notes and sign-off already have something to work on; one click clears the demo permanently and starts empty
 - Open a **job record** for every job: client name, job title, job date, an address or place line, a status, and the language the pack will print in
 - Work a **dated checklist** on each job: every item carries a label and a done flag, checking an item stamps the date it was checked, and unchecking it clears that date, so the list shows when each step was actually finished, not when the list was written
 - Keep **photo references** on the job: a file name and a short note per photo, so the pack points at the exact picture that proves the step
@@ -28,9 +29,9 @@ With this tool, we:
 
 Trades, installers, repair and maintenance crews, cleaners, landscapers, and small service teams who need to show what was done on a job and get the client to sign for it, especially teams who work with clients in more than one language and are tired of proof scattered across camera rolls, text threads, and memory.
 
-## Trilingual, properly
+## Languages, properly
 
-The interface switches between **English, Français, and Español**. Each job also carries its own pack language: a client who receives French documents gets a French pack, even if the team works in English day to day. The interface and the pack wording are written in each language, not passed through word-for-word machine translation.
+The interface carries the full OVIA language set: a **76-language picker**, English as the source, the French and Spanish interface wording written by hand, and the other 73 languages running through the same translate flow as the OVIA site. Each job also carries its **own pack language**: a client who receives French documents gets a French pack, even if the team works in English day to day. The interface and the pack wording in each of those three languages are written in that language, not passed through word-for-word machine translation.
 
 ## How the moat works
 

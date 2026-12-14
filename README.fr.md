@@ -14,6 +14,7 @@ Nous avons construit cet outil pour le vide que tout métier et toute équipe de
 
 Avec cet outil, nous pouvons :
 
+- Ouvrir sur une **entreprise fictive de démonstration**, Verano Studio, dont les travaux de démonstration en anglais, en français et en espagnol portent une bannière clairement indiquée, pour que les listes de contrôle, les références de photos, les notes et la validation aient déjà de quoi travailler ; un clic efface la démonstration définitivement et repart de zéro
 - Ouvrir un **dossier de travail** pour chaque travail : nom du client, titre du travail, date du travail, une ligne d’adresse ou de lieu, un statut, et la langue dans laquelle le dossier s’imprimera
 - Travailler une **liste de contrôle datée** sur chaque travail : chaque élément porte un libellé et un état fait ou non, cocher un élément inscrit la date à laquelle il a été contrôlé, et le décocher efface cette date, de sorte que la liste montre quand chaque étape a réellement été terminée, et non quand la liste a été écrite
 - Conserver des **références de photos** sur le travail : un nom de fichier et une courte note par photo, de sorte que le dossier pointe vers l’image exacte qui prouve l’étape
@@ -28,9 +29,9 @@ Avec cet outil, nous pouvons :
 
 Les métiers, les installateurs, les équipes de réparation et d’entretien, les équipes de nettoyage, les paysagistes et les petites équipes de services qui doivent montrer ce qui a été fait sur un travail et le faire signer par le client, en particulier les équipes qui travaillent avec des clients dans plus d’une langue et qui en ont assez des preuves éparpillées entre pellicules, fils de messages et mémoire.
 
-## Trilingue, correctement
+## Les langues, correctement
 
-L’interface bascule entre **français, English et Español**. Chaque travail porte aussi sa propre langue de dossier : un client qui reçoit des documents en français reçoit un dossier en français, même si l’équipe travaille en anglais au quotidien. L’interface et le texte du dossier sont écrits dans chaque langue, et non passés par une traduction automatique mot à mot.
+L’interface porte l’ensemble complet des langues OVIA : un **sélecteur de 76 langues**, l’anglais comme source, les libellés français et espagnols rédigés à la main, et les 73 autres langues passant par le même flux de traduction que le site OVIA. Chaque travail porte aussi **sa propre langue de dossier** : un client qui reçoit des documents en français reçoit un dossier en français, même si l’équipe travaille en anglais au quotidien. L’interface et le texte du dossier, dans chacune de ces trois langues, sont écrits dans cette langue, et non passés par une traduction automatique mot à mot.
 
 ## Comment l’avantage se construit
 
