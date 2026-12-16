@@ -1,6 +1,6 @@
 # Proof Pack
 
-**A trilingual job evidence pack builder for trades and service teams, local-first, no account, no subscription.**
+**A local-first job evidence pack builder for trades and service teams: packs written in English, French and Spanish, an interface in 76 languages, no account, no subscription.**
 
 **Live tool:** https://oviainc.github.io/proof-pack/
 
@@ -36,7 +36,7 @@ The interface carries the full OVIA language set: a **76-language picker**, Engl
 ## How the moat works
 
 - **Your records accumulate here.** Every job closed with a signed pack makes the next dispute, warranty question, or repeat visit easier to answer. That growing, structured history is a switching cost no camera roll can match.
-- **Language depth is the niche.** Global tools often add languages as a thin translation layer. We wrote the full workflow, interface and printed pack, in English, French, and Spanish from the start.
+- **Language depth is the niche.** Global tools often add languages as a thin translation layer. We wrote the full workflow and the printed pack in English, French, and Spanish from the start, and the interface carries 76 languages.
 - **The sign-off lives on the record.** A signature line gathered at the end of the job, on the same record as the checklist and the notes, ties the proof to the agreement. Separate apps never make that link.
 - **Completeness is visible before printing.** A pack that shows its own gaps, an unchecked item, a missing sign-off, gets finished on site instead of being argued about later.
 - **It embeds in the end-of-job workflow.** Opening the record, checking the list, and signing the pack are not one-off tasks; they are the rhythm of finishing work. A tool that sits in that rhythm stays.

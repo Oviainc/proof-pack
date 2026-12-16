@@ -1,6 +1,6 @@
 # Dossier de preuves
 
-**Un constructeur trilingue de dossiers de preuves de travaux pour les métiers et les équipes de services : local d’abord, sans compte, sans abonnement.**
+**Un constructeur de dossiers de preuves de travaux pour les métiers et les équipes de services, local d’abord, sans compte, sans abonnement : dossiers écrits en français, anglais et espagnol, interface en 76 langues.**
 
 **Outil en ligne :** https://oviainc.github.io/proof-pack/
 
@@ -36,7 +36,7 @@ L’interface porte l’ensemble complet des langues OVIA : un **sélecteur de 7
 ## Comment l’avantage se construit
 
 - **Vos dossiers s’accumulent ici.** Chaque travail clos avec un dossier signé rend le prochain litige, la prochaine question de garantie ou la prochaine visite plus faciles à traiter. Cet historique structuré qui grandit est un coût de changement qu’aucune pellicule ne peut égaler.
-- **La profondeur des langues est le créneau.** Les outils mondiaux ajoutent souvent les langues comme une mince couche de traduction. Nous avons écrit le parcours entier, interface et dossier imprimé, en français, en anglais et en espagnol dès le départ.
+- **La profondeur des langues est le créneau.** Les outils mondiaux ajoutent souvent les langues comme une mince couche de traduction. Nous avons écrit le parcours entier et le dossier imprimé, en français, en anglais et en espagnol dès le départ, et l’interface porte 76 langues.
 - **La validation vit sur le dossier.** Une ligne de signature recueillie à la fin du travail, sur le même dossier que la liste de contrôle et les notes, lie la preuve à l’accord. Des applications séparées ne font jamais ce lien.
 - **La complétude se voit avant l’impression.** Un dossier qui montre ses propres manques, un élément non coché, une validation absente, se termine sur place au lieu d’être discuté plus tard.
 - **Il s’insère dans le rythme de fin de travail.** Ouvrir le dossier, cocher la liste et faire signer le dossier ne sont pas des tâches ponctuelles ; c’est le rythme de la fin d’un travail. Un outil qui tient dans ce rythme reste.

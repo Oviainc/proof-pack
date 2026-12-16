@@ -1,6 +1,6 @@
 # Paquete de pruebas
 
-**Un constructor trilingüe de paquetes de pruebas de trabajos para oficios y equipos de servicios: local ante todo, sin cuenta, sin suscripción.**
+**Un constructor de paquetes de pruebas de trabajos para oficios y equipos de servicios, local ante todo, sin cuenta, sin suscripción: paquetes escritos en español, inglés y francés, interfaz en 76 idiomas.**
 
 **Herramienta en línea:** https://oviainc.github.io/proof-pack/
 
@@ -36,7 +36,7 @@ La interfaz lleva el conjunto completo de idiomas de OVIA: un **selector de 76 i
 ## Cómo crece la ventaja
 
 - **Sus registros se acumulan aquí.** Cada trabajo cerrado con un paquete firmado hace que la próxima disputa, la próxima pregunta de garantía o la próxima visita sea más fácil de responder. Ese historial estructurado que crece es un costo de cambio que ningún carrete de fotos puede igualar.
-- **La profundidad de idiomas es el nicho.** Las herramientas globales suelen añadir idiomas como una fina capa de traducción. Escribimos el recorrido completo, interfaz y paquete impreso, en español, inglés y francés desde el principio.
+- **La profundidad de idiomas es el nicho.** Las herramientas globales suelen añadir idiomas como una fina capa de traducción. Escribimos el recorrido completo y el paquete impreso, en español, inglés y francés desde el principio, y la interfaz lleva 76 idiomas.
 - **La conformidad vive en el registro.** Una línea de firma recogida al final del trabajo, en el mismo registro que la lista de control y las notas, une la prueba con el acuerdo. Las aplicaciones separadas nunca hacen ese enlace.
 - **La completitud se ve antes de imprimir.** Un paquete que muestra sus propios huecos, un elemento sin marcar, una conformidad ausente, se termina en el sitio en lugar de discutirse después.
 - **Se inserta en el ritmo de cierre del trabajo.** Abrir el registro, marcar la lista y hacer firmar el paquete no son tareas aisladas; son el ritmo de terminar un trabajo. Una herramienta que cabe en ese ritmo se queda.
