@@ -20,10 +20,13 @@ Con esta herramienta, podemos:
 - Guardar **referencias de fotos** en el trabajo: un nombre de archivo y una nota breve por foto, de modo que el paquete apunte a la imagen exacta que prueba el paso
 - Añadir **notas con fecha** a medida que avanza el trabajo: lo que se encontró, lo que cambió, lo que pidió el cliente, cada nota con su propia fecha
 - Registrar la **conformidad del cliente** en el propio trabajo: el nombre del cliente y la fecha, recogidos cuando el cliente da su conformidad, e impresos como línea de cierre del paquete
+- Registrar el **resultado de la conformidad** en el mismo registro: aceptado, aceptado con observaciones, o no aceptado, impreso en el paquete junto a la firma, para que un paquete firmado diga lo que el cliente aceptó de verdad, y no solo que firmó
+- Guardar las **observaciones** en el trabajo: cada punto que el cliente acepta solo con una corrección aún por venir, una línea cada uno con la fecha antes de la cual debe levantarse, y un sello de levantada con su propia fecha cuando la corrección está hecha, impresas en el paquete entre las notas y la conformidad
+- Leer los **paquetes por conformidad** de un vistazo: cada trabajo repartido entre aceptado, aceptado con observaciones, no aceptado, firmado sin resultado registrado, y aún sin firmar, con las observaciones aún abiertas contadas junto a las levantadas, para que los trabajos que aún esperan una firma o una corrección sigan visibles
 - Leer la **completitud de un vistazo** en cada trabajo: elementos terminados y porcentaje, fotos en el registro, número de notas, y firmado o no, de modo que un paquete al que le falta su prueba se ve antes de salir
-- **Imprimir un paquete limpio** por trabajo desde el navegador: nombre y contacto del negocio, cliente, trabajo, fecha y lugar, la lista de control con sus fechas, las referencias de fotos con sus notas, las notas con fecha, y la línea de conformidad, todo en el idioma elegido en el registro del trabajo
+- **Imprimir un paquete limpio** por trabajo desde el navegador: nombre y contacto del negocio, cliente, trabajo, fecha y lugar, la lista de control con sus fechas, las referencias de fotos con sus notas, las notas con fecha, las observaciones con sus fechas de levantamiento previsto y de levantada, y la línea de conformidad con su resultado, todo en el idioma elegido en el registro del trabajo
 - Guardar el **perfil del negocio** una sola vez, nombre y contacto, y verlo encabezar cada paquete
-- Exportar o importar una **copia de seguridad JSON** de todo: el perfil del negocio y cada trabajo con su lista de control, sus referencias de fotos, sus notas y su conformidad
+- Exportar o importar una **copia de seguridad JSON** de todo: el perfil del negocio y cada trabajo con su lista de control, sus referencias de fotos, sus notas, sus observaciones y su conformidad
 
 ## Para quién lo construimos
 
@@ -38,6 +41,7 @@ La interfaz lleva el conjunto completo de idiomas de OVIA: un **selector de 76 i
 - **Sus registros se acumulan aquí.** Cada trabajo cerrado con un paquete firmado hace que la próxima disputa, la próxima pregunta de garantía o la próxima visita sea más fácil de responder. Ese historial estructurado que crece es un costo de cambio que ningún carrete de fotos puede igualar.
 - **La profundidad de idiomas es el nicho.** Las herramientas globales suelen añadir idiomas como una fina capa de traducción. Escribimos el recorrido completo y el paquete impreso, en español, inglés y francés desde el principio, y la interfaz lleva 76 idiomas.
 - **La conformidad vive en el registro.** Una línea de firma recogida al final del trabajo, en el mismo registro que la lista de control y las notas, une la prueba con el acuerdo. Las aplicaciones separadas nunca hacen ese enlace.
+- **Una observación lleva sus fechas.** Cada observación queda en el trabajo con la fecha antes de la cual debe levantarse y la fecha en que se levantó, para que un paquete aceptado con observaciones diga exactamente lo que aún se debe y para cuándo, en lugar de dejarlo a una discusión posterior.
 - **La completitud se ve antes de imprimir.** Un paquete que muestra sus propios huecos, un elemento sin marcar, una conformidad ausente, se termina en el sitio en lugar de discutirse después.
 - **Se inserta en el ritmo de cierre del trabajo.** Abrir el registro, marcar la lista y hacer firmar el paquete no son tareas aisladas; son el ritmo de terminar un trabajo. Una herramienta que cabe en ese ritmo se queda.
 - **Los clientes lo ven.** Cada paquete que firma un cliente vino de aquí, las contrapartes descubren la herramienta a través de los propios documentos.

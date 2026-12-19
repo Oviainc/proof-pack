@@ -20,10 +20,13 @@ With this tool, we:
 - Keep **photo references** on the job: a file name and a short note per photo, so the pack points at the exact picture that proves the step
 - Add **dated notes** as the job unfolds: what was found, what changed, what the client asked for, each note carrying its own date
 - Record the **client sign-off** on the job itself: the client name and the date, captured when the client signs off, and printed as the closing line of the pack
+- Record the **sign-off result** on the same record: accepted, accepted with reservations, or not accepted, printed on the pack beside the signature, so a signed pack states what the client actually agreed, not only that they signed
+- Keep **reservations** on the job: every item the client accepts only with a fix still to come, one line each with the date it is to be cleared by, and a cleared stamp with its own date once the fix is done, printed in the pack between the notes and the sign-off
+- Read **packs by sign-off** at a glance: every job split by accepted, accepted with reservations, not accepted, signed with no result recorded, and not signed yet, with the reservations still open counted beside the ones cleared, so the jobs still waiting on a signature or a fix stay visible
 - Read **completeness at a glance** on every job: checklist done count and percentage, photos on record, notes count, and signed or not, so a pack that is missing its proof is visible before it leaves
-- **Print one clean pack** per job from the browser: business name and contact, client, job, date and place, the checklist with its dates, the photo references with their notes, the dated notes, and the sign-off line, all in the language chosen on the job record
+- **Print one clean pack** per job from the browser: business name and contact, client, job, date and place, the checklist with its dates, the photo references with their notes, the dated notes, the reservations with their clear-by and cleared dates, and the sign-off line with its result, all in the language chosen on the job record
 - Save the **business profile** once, name and contact, and have it head every pack
-- Export or import a **JSON backup** of everything: the business profile and every job with its checklist, photo references, notes, and sign-off
+- Export or import a **JSON backup** of everything: the business profile and every job with its checklist, photo references, notes, reservations, and sign-off
 
 ## Who we built it for
 
@@ -38,6 +41,7 @@ The interface carries the full OVIA language set: a **76-language picker**, Engl
 - **Your records accumulate here.** Every job closed with a signed pack makes the next dispute, warranty question, or repeat visit easier to answer. That growing, structured history is a switching cost no camera roll can match.
 - **Language depth is the niche.** Global tools often add languages as a thin translation layer. We wrote the full workflow and the printed pack in English, French, and Spanish from the start, and the interface carries 76 languages.
 - **The sign-off lives on the record.** A signature line gathered at the end of the job, on the same record as the checklist and the notes, ties the proof to the agreement. Separate apps never make that link.
+- **A reservation carries its dates.** Each reservation sits on the job with the date it is to be cleared by and the date it was cleared, so a pack accepted with reservations states exactly what is still owed and by when, instead of leaving it to a later argument.
 - **Completeness is visible before printing.** A pack that shows its own gaps, an unchecked item, a missing sign-off, gets finished on site instead of being argued about later.
 - **It embeds in the end-of-job workflow.** Opening the record, checking the list, and signing the pack are not one-off tasks; they are the rhythm of finishing work. A tool that sits in that rhythm stays.
 - **Clients see it.** Every pack a client signs came from here, counterparties discover the tool through the documents themselves.

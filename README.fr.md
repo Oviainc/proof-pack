@@ -20,10 +20,13 @@ Avec cet outil, nous pouvons :
 - Conserver des **références de photos** sur le travail : un nom de fichier et une courte note par photo, de sorte que le dossier pointe vers l’image exacte qui prouve l’étape
 - Ajouter des **notes datées** au fil du travail : ce qui a été trouvé, ce qui a changé, ce que le client a demandé, chaque note portant sa propre date
 - Enregistrer la **validation du client** sur le travail lui-même : le nom du client et la date, saisis au moment où le client valide, et imprimés comme ligne de clôture du dossier
+- Enregistrer le **résultat de la validation** sur le même dossier : accepté, accepté avec réserves, ou non accepté, imprimé dans le dossier à côté de la signature, pour qu’un dossier signé dise ce que le client a réellement accepté, et pas seulement qu’il a signé
+- Garder les **réserves** sur le travail : chaque point que le client n’accepte qu’avec une reprise encore à venir, une ligne chacun avec la date avant laquelle il doit être levé, et un cachet de levée avec sa propre date une fois la reprise faite, imprimés dans le dossier entre les notes et la validation
+- Lire les **dossiers par validation** d’un coup d’œil : chaque travail réparti entre accepté, accepté avec réserves, non accepté, signé sans résultat enregistré, et pas encore signé, avec les réserves encore ouvertes comptées à côté de celles levées, pour que les travaux qui attendent encore une signature ou une reprise restent visibles
 - Lire la **complétude d’un coup d’œil** sur chaque travail : nombre d’éléments terminés et pourcentage, photos au dossier, nombre de notes, et signé ou non, de sorte qu’un dossier auquel il manque sa preuve se voit avant son départ
-- **Imprimer un dossier propre** par travail depuis le navigateur : nom et contact de l’entreprise, client, travail, date et lieu, la liste de contrôle avec ses dates, les références de photos avec leurs notes, les notes datées, et la ligne de validation, le tout dans la langue choisie sur le dossier du travail
+- **Imprimer un dossier propre** par travail depuis le navigateur : nom et contact de l’entreprise, client, travail, date et lieu, la liste de contrôle avec ses dates, les références de photos avec leurs notes, les notes datées, les réserves avec leurs dates de levée prévue et de levée, et la ligne de validation avec son résultat, le tout dans la langue choisie sur le dossier du travail
 - Enregistrer le **profil de l’entreprise** une seule fois, nom et contact, et le voir en tête de chaque dossier
-- Exporter ou importer une **sauvegarde JSON** de tout : le profil de l’entreprise et chaque travail avec sa liste de contrôle, ses références de photos, ses notes et sa validation
+- Exporter ou importer une **sauvegarde JSON** de tout : le profil de l’entreprise et chaque travail avec sa liste de contrôle, ses références de photos, ses notes, ses réserves et sa validation
 
 ## Pour qui nous l’avons construit
 
@@ -38,6 +41,7 @@ L’interface porte l’ensemble complet des langues OVIA : un **sélecteur de 7
 - **Vos dossiers s’accumulent ici.** Chaque travail clos avec un dossier signé rend le prochain litige, la prochaine question de garantie ou la prochaine visite plus faciles à traiter. Cet historique structuré qui grandit est un coût de changement qu’aucune pellicule ne peut égaler.
 - **La profondeur des langues est le créneau.** Les outils mondiaux ajoutent souvent les langues comme une mince couche de traduction. Nous avons écrit le parcours entier et le dossier imprimé, en français, en anglais et en espagnol dès le départ, et l’interface porte 76 langues.
 - **La validation vit sur le dossier.** Une ligne de signature recueillie à la fin du travail, sur le même dossier que la liste de contrôle et les notes, lie la preuve à l’accord. Des applications séparées ne font jamais ce lien.
+- **Une réserve porte ses dates.** Chaque réserve siège sur le travail avec la date avant laquelle elle doit être levée et la date où elle l’a été, pour qu’un dossier accepté avec réserves dise exactement ce qui reste dû et pour quand, au lieu de le laisser à un désaccord ultérieur.
 - **La complétude se voit avant l’impression.** Un dossier qui montre ses propres manques, un élément non coché, une validation absente, se termine sur place au lieu d’être discuté plus tard.
 - **Il s’insère dans le rythme de fin de travail.** Ouvrir le dossier, cocher la liste et faire signer le dossier ne sont pas des tâches ponctuelles ; c’est le rythme de la fin d’un travail. Un outil qui tient dans ce rythme reste.
 - **Les clients le voient.** Chaque dossier qu’un client signe vient d’ici, les partenaires découvrent l’outil à travers les documents eux-mêmes.
